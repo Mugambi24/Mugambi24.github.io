@@ -63,6 +63,18 @@
   <h2>Published projects <span>On GitHub</span></h2>
   <div class="stack">
 
+    <article class="entry" id="ecoli-amr">
+      <h3>Antimicrobial resistance in <i>E. coli</i>: genome screening and machine-learning prediction</h3>
+      <p class="meta">Dec 2026 · Independent project · AMRFinderPlus, QUAST, Python, scikit-learn</p>
+      <ul>
+        <li>Screened 11 complete <i>E. coli</i> genomes from the CDC and FDA Antibiotic Resistance Isolate Bank with AMRFinderPlus, finding 55 resistance-associated genes and point mutations, including NDM-1 and KPC carbapenemases.</li>
+        <li>Trained L1 logistic regression and gradient-boosted models on 8,616 public isolates with laboratory susceptibility results to predict resistance to 34 antibiotics, and compared them with expert rules.</li>
+        <li>Validated with cross-validation grouped by SNP cluster to stop related isolates leaking between folds. On the held-out genomes, logistic regression matched the lab for 193 of 220 calls.</li>
+      </ul>
+      <div class="stat"><strong>0.93</strong><span>median balanced accuracy across 34 antibiotics</span></div>
+      <a class="repo" rel="noopener" href="https://github.com/Mugambi24/Ecoli-AMR-Genomics-ML">Repository on GitHub ↗</a>
+    </article>
+
     <article class="entry" id="eda-benchmark">
       <h3>EDA Protein Consequences: a scientific-computing benchmark for AI agents</h3>
       <p class="meta">Nov 2026 · Python, Docker, pytest</p>
@@ -108,17 +120,7 @@
 
 <section id="in-progress">
   <h2>In progress <span>Coming to GitHub</span></h2>
-  <div class="stack">
-    <article class="entry" id="ecoli-amr">
-      <p class="badge">In progress</p>
-      <h3><i>E. coli</i> antimicrobial resistance genomics with machine learning</h3>
-      <p class="meta">Dec 2026 · Independent project · Python, machine learning</p>
-      <ul>
-        <li>Screening public <i>E. coli</i> genome assemblies for antimicrobial-resistance genes.</li>
-        <li>Adding a machine-learning component that links resistance genes to resistance profiles.</li>
-      </ul>
-      <a class="repo" rel="noopener" href="https://github.com/Mugambi24/Ecoli-AMR-Genomics-ML">Repository on GitHub ↗</a>
-    </article>
+  <div class="stack single">
     <article class="entry" id="liver-scrna">
       <p class="badge">In progress</p>
       <h3>Single-cell RNA-seq of healthy and cirrhotic human liver</h3>

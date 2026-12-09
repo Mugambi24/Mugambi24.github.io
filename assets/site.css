@@ -196,7 +196,7 @@
 
   /* projects and research */
   .entry { padding: clamp(24px, 3vw, 36px); }
-  #projects .entry:first-child { grid-column: 1 / -1; border-top: 4px solid var(--gold); }
+  #projects .entry:has(> .stat) { grid-column: 1 / -1; border-top: 4px solid var(--gold); }
   .entry p.meta { font: 500 0.8125rem var(--mono); color: var(--accent-2); margin-top: 10px; }
   .entry ul { max-width: 70ch; margin-top: 14px; padding-left: 1.1em; color: color-mix(in srgb, var(--ink) 82%, var(--muted)); font-size: 0.9844rem; }
   .entry li { margin-top: 8px; }
@@ -341,11 +341,11 @@
 /* review pass: research cards keep their own height, lead project gets a feature column, back-to-top */
 #research .stack { align-items: start; }
 @media (min-width: 861px) {
-  #projects .entry:first-child { display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, 0.42fr); column-gap: clamp(24px, 4vw, 56px); align-items: start; }
-  #projects .entry:first-child > * { grid-column: 1; }
-  #projects .entry:first-child > .repo { justify-self: start; }
-  #projects .entry:first-child > .stat { grid-column: 2; grid-row: 1 / span 5; align-self: stretch; flex-direction: column; align-items: center; justify-content: center; gap: 12px; margin: 0; padding: 28px 24px; text-align: center; background: var(--grad); border-radius: 20px; color: #dde3f5; font-size: 0.8125rem; }
-  #projects .entry:first-child > .stat strong { font-size: clamp(3rem, 5vw, 4.25rem); color: var(--gold); }
+  #projects .entry:has(> .stat) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, 0.42fr); column-gap: clamp(24px, 4vw, 56px); align-items: start; }
+  #projects .entry:has(> .stat) > * { grid-column: 1; }
+  #projects .entry:has(> .stat) > .repo { justify-self: start; }
+  #projects .entry:has(> .stat) > .stat { grid-column: 2; grid-row: 1 / span 5; align-self: stretch; flex-direction: column; align-items: center; justify-content: center; gap: 12px; margin: 0; padding: 28px 24px; text-align: center; background: var(--grad); border-radius: 20px; color: #dde3f5; font-size: 0.8125rem; }
+  #projects .entry:has(> .stat) > .stat strong { font-size: clamp(3rem, 5vw, 4.25rem); color: var(--gold); }
 }
 .totop { position: fixed; right: clamp(14px, 3vw, 28px); bottom: clamp(14px, 3vw, 28px); z-index: 9; width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: var(--brand); color: #fff; border: 2px solid var(--gold); box-shadow: var(--shadow-lift); opacity: 0; visibility: hidden; translate: 0 12px; transition: opacity 0.3s, translate 0.3s var(--ease), visibility 0.3s, background 0.2s, color 0.2s; }
 .totop svg { width: 22px; height: 22px; }
@@ -609,3 +609,5 @@ a.ccard:hover { transform: translateY(-3px); border-color: var(--gold); box-shad
 .lostlinks .repo { margin-top: 0; }
 
 @media print { .page-hero { background: none; color: #000; } .page-hero h1 em { color: #000; -webkit-text-fill-color: #000; } .mailform { display: none; } }
+
+.stack.single { grid-template-columns: 1fr; }
