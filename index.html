@@ -3,553 +3,28 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mugambi Isaiah Portfolio</title>
+<title>Mugambi Isaiah · Bioinformatics and genomic medicine</title>
 <meta name="description" content="Mugambi Isaiah is a bioinformatician and MSc Bioinformatics and Genomic Medicine student at Aston University, building reproducible NGS workflows from raw reads to variant calls.">
-<meta name="author" content="Mugambi Isaiah Alois">
+<meta name="author" content="Mugambi Isaiah">
 <meta name="theme-color" content="#0a1740">
+<link rel="canonical" href="https://mugambi24.github.io/">
 <meta property="og:type" content="profile">
-<meta property="og:title" content="Mugambi Isaiah, Bioinformatician">
-<meta property="og:description" content="Bioinformatics, genomic medicine and NGS data analysis. Projects, research, consultancy and STEM mentoring.">
+<meta property="og:site_name" content="Mugambi Isaiah">
+<meta property="og:title" content="Mugambi Isaiah · Bioinformatics and genomic medicine">
+<meta property="og:description" content="Mugambi Isaiah is a bioinformatician and MSc Bioinformatics and Genomic Medicine student at Aston University, building reproducible NGS workflows from raw reads to variant calls.">
+<meta property="og:url" content="https://mugambi24.github.io/">
+<meta property="og:image" content="https://mugambi24.github.io/photo.jpg">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a1740'/%3E%3Cpath d='M11 5c0 9 10 8 10 16s-10 3-10 6' fill='none' stroke='%23f5a623' stroke-width='2.6' stroke-linecap='round'/%3E%3Cpath d='M21 5c0 9-10 8-10 16s10 3 10 6' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Mugambi Isaiah Alois", "jobTitle": "Bioinformatician", "description": "MSc Bioinformatics and Genomic Medicine student at Aston University, building reproducible NGS workflows.", "address": {"@type": "PostalAddress", "addressLocality": "Birmingham", "addressCountry": "GB"}, "affiliation": {"@type": "CollegeOrUniversity", "name": "Aston University"}, "alumniOf": {"@type": "CollegeOrUniversity", "name": "Jaramogi Oginga Odinga University of Science and Technology"}, "knowsAbout": ["Bioinformatics", "Genomic medicine", "Next-generation sequencing", "Variant calling", "Nextflow", "Python", "R"], "sameAs": ["https://github.com/Mugambi24", "https://www.linkedin.com/in/mugambi-isaiah-230593150/"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;0,8..60,800;1,8..60,800&display=swap" rel="stylesheet">
-<style>
-/* Mugambi Isaiah portfolio.
-   Layout idea: an institutional one-pager in navy, white and orange-gold. A sticky glass
-   header, a hero slider with a portrait, centred section headings over quiet white cards,
-   navy feature bands, a column footer. Light and dark themes share one set of tokens. */
-@layer base, layout, components, motion;
-
-:root {
-  --paper: #f6f7fb;  --panel: #ffffff;  --soft: #eef1f9;
-  --ink: #0b1530;    --muted: #55607a;  --line: #e2e6f0;
-  --heading: #0a1740; --accent: #14296b; --accent-2: #a85400;
-  --chip-bg: #fdebcf; --chip-ink: #6b4500;
-  --variant: #a85400; --variant-bg: #fdebcf;
-  --deep: #0a1740;   --brand: #14296b;  --gold: #f5a623;
-  --grad: linear-gradient(135deg, #0a1740, #1c3a8f);
-  --shadow: 0 1px 2px rgb(20 41 107 / 0.05), 0 14px 38px rgb(20 41 107 / 0.09);
-  --shadow-lift: 0 2px 4px rgb(20 41 107 / 0.06), 0 26px 60px rgb(20 41 107 / 0.17);
-  --display: "Source Serif 4", Georgia, "Times New Roman", serif;
-  --body: "Manrope", "Segoe UI", system-ui, sans-serif;
-  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  --r: 22px;  --r-sm: 14px;  --pill: 999px;
-  --gap: clamp(16px, 2vw, 22px);
-  --section: clamp(56px, 7vw, 88px);
-  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
-  color-scheme: light;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --paper: #060b1f;  --panel: #0e1736;  --soft: #121c40;
-    --ink: #e9edfa;    --muted: #a2adcb;  --line: #223060;
-    --heading: #f4f6fd; --accent: #a9c1ff; --accent-2: #f5a623;
-    --chip-bg: #3a2906; --chip-ink: #ffd28a;
-    --variant: #f5a623; --variant-bg: #3a2906;
-    --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 14px 38px rgb(0 0 0 / 0.35);
-    --shadow-lift: 0 2px 4px rgb(0 0 0 / 0.3), 0 26px 60px rgb(0 0 0 / 0.5);
-    color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --paper: #060b1f;  --panel: #0e1736;  --soft: #121c40;
-  --ink: #e9edfa;    --muted: #a2adcb;  --line: #223060;
-  --heading: #f4f6fd; --accent: #a9c1ff; --accent-2: #f5a623;
-  --chip-bg: #3a2906; --chip-ink: #ffd28a;
-  --variant: #f5a623; --variant-bg: #3a2906;
-  --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 14px 38px rgb(0 0 0 / 0.35);
-  --shadow-lift: 0 2px 4px rgb(0 0 0 / 0.3), 0 26px 60px rgb(0 0 0 / 0.5);
-  color-scheme: dark;
-}
-
-@layer base {
-  *, *::before, *::after { box-sizing: border-box; }
-  html { scroll-behavior: smooth; scroll-padding-top: 84px; background: var(--paper); -webkit-text-size-adjust: 100%; }
-  body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1.0625rem/1.65 var(--body); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
-  h1, h2, h3, h4, p, figure, dl, dd, ol, ul { margin: 0; }
-  h1, h2, h3, h4 { text-wrap: balance; }
-  p { text-wrap: pretty; }
-  img, canvas, svg { display: block; max-width: 100%; }
-  a { color: var(--accent); text-underline-offset: 3px; text-decoration-thickness: 1px; }
-  button { font: inherit; color: inherit; cursor: pointer; }
-  :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; border-radius: 6px; }
-  ::selection { background: var(--gold); color: #1b1200; }
-  .skip { position: absolute; left: 12px; top: -60px; z-index: 20; background: var(--gold); color: #1b1200; font-weight: 700; padding: 10px 16px; border-radius: var(--pill); text-decoration: none; transition: top 0.2s; }
-  .skip:focus { top: 10px; }
-}
-
-@layer layout {
-  .wrap { max-width: 1160px; margin-inline: auto; padding-inline: clamp(16px, 4vw, 40px); }
-  section { padding-top: var(--section); }
-  section > h2 { display: flex; flex-direction: column-reverse; align-items: center; gap: 12px; text-align: center; font: 800 clamp(1.9rem, 4.2vw, 2.9rem)/1.12 var(--display); letter-spacing: -0.01em; color: var(--heading); margin: 0 auto 40px; max-width: 22ch; }
-  section > h2 span { font: 700 0.8125rem var(--body); letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent-2); }
-  section > h2::before { content: ""; order: -1; width: 64px; height: 4px; border-radius: 4px; background: var(--gold); margin-top: 6px; }
-  .tint { background: var(--soft); margin-top: var(--section); padding-bottom: var(--section); }
-  .stack, .services, .stories, .focus, .kit, .plain { display: grid; gap: var(--gap); }
-  .stack { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .services { grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); }
-  .stories { grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); }
-  .focus { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
-  .kit, .plain { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
-  @media (max-width: 860px) {
-    .stack { grid-template-columns: 1fr; }
-    .kit, .plain, .services { grid-template-columns: 1fr; }
-  }
-}
-
-@layer components {
-  /* utility strip */
-  .strip { background: var(--deep); color: #d6dcf0; font-size: 0.8125rem; font-weight: 500; }
-  .strip .wrap { display: flex; flex-wrap: wrap; gap: 6px 24px; align-items: center; justify-content: space-between; padding-block: 7px; }
-  .strip a { color: inherit; text-decoration: none; }
-  .strip a:hover { color: var(--gold); }
-  .strip .tools { display: flex; align-items: center; gap: 8px; }
-  .strip .loc { margin-right: 6px; }
-  .tool { display: inline-flex; align-items: center; gap: 7px; background: rgb(255 255 255 / 0.1); border: 1px solid rgb(255 255 255 / 0.22); color: #fff; border-radius: var(--pill); padding: 5px 12px; font-size: 0.75rem; font-weight: 600; transition: background 0.2s, border-color 0.2s; }
-  .tool:hover { background: rgb(255 255 255 / 0.2); border-color: var(--gold); }
-  .tool svg { width: 14px; height: 14px; }
-  .tool { white-space: nowrap; }
-  @media (max-width: 640px) { .strip .loc { display: none; } .strip .wrap { justify-content: center; } }
-
-  /* header */
-  .topbar { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--panel) 84%, transparent); -webkit-backdrop-filter: saturate(1.6) blur(16px); backdrop-filter: saturate(1.6) blur(16px); border-bottom: 1px solid var(--line); }
-  .topbar .top { display: flex; align-items: center; justify-content: center; padding-block: 12px; }
-  .top nav { display: flex; gap: 2px; align-items: center; }
-  .top nav a { font-weight: 600; font-size: 0.9063rem; color: var(--ink); text-decoration: none; padding: 8px 13px; border-radius: var(--pill); white-space: nowrap; transition: color 0.2s, background 0.2s; }
-  .top nav a:hover { color: var(--accent); background: var(--soft); }
-  .top nav a[aria-current="true"] { color: var(--accent); background: var(--soft); }
-  .top nav a.pill { background: var(--brand); color: #fff; padding: 10px 20px; margin-left: 10px; }
-  .top nav a.pill:hover { background: var(--gold); color: #1b1200; }
-  .progress { display: none; }
-  @media (max-width: 860px) {
-    .topbar .top { justify-content: flex-start; padding-inline: 0; }
-    .top nav { overflow-x: auto; scrollbar-width: none; padding-inline: 12px; scroll-snap-type: x proximity; }
-    .top nav::-webkit-scrollbar { display: none; }
-    .top nav a { scroll-snap-align: center; }
-  }
-
-  /* hero */
-  .hero-slider { position: relative; overflow: hidden; background: var(--grad); color: #fff; isolation: isolate; }
-  .bgshow { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
-  .bgshow canvas { position: absolute; left: -6%; top: -6%; width: 112%; height: 112%; max-width: none; object-fit: cover; opacity: 0; will-change: opacity, transform; }
-  .bgshow canvas:first-child { opacity: 0.45; }
-  .bgshow::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, rgb(10 23 64 / 0.97) 0%, rgb(10 23 64 / 0.88) 46%, rgb(28 58 143 / 0.42) 100%); }
-  .hero { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: clamp(28px, 5vw, 72px); align-items: center; padding-block: clamp(56px, 9vw, 116px) clamp(56px, 8vw, 100px); }
-  .kicker { display: inline-block; font-weight: 700; font-size: 0.8125rem; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 24px; padding: 9px 18px; border: 1px solid rgb(255 255 255 / 0.35); border-radius: var(--pill); background: rgb(255 255 255 / 0.14); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
-  h1 { font: 800 clamp(2.9rem, 7.4vw, 5.25rem)/1.04 var(--display); letter-spacing: -0.02em; }
-  h1 em { font-style: normal; color: var(--gold); }
-  .statement { font: 600 clamp(1.3rem, 2.6vw, 1.75rem)/1.3 var(--display); margin-top: 18px; max-width: 44ch; }
-  .lede { max-width: 58ch; margin-top: 16px; font-size: 1.0938rem; color: #e4e9f7; }
-  .actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 34px; }
-  .btn { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: 0.9688rem; padding: 14px 26px; border: 2px solid rgb(255 255 255 / 0.85); border-radius: var(--pill); color: #fff; text-decoration: none; transition: transform 0.25s var(--ease), background 0.2s, color 0.2s, box-shadow 0.25s; }
-  .btn:hover { transform: translateY(-2px); background: #fff; color: var(--deep); }
-  .btn.solid { background: var(--gold); border-color: var(--gold); color: #1b1200; box-shadow: 0 10px 30px rgb(245 166 35 / 0.35); }
-  .btn.solid:hover { background: #ffc45c; border-color: #ffc45c; color: #1b1200; }
-  .portrait { position: relative; margin: 0 14px 14px 0; }
-  .portrait img { width: 250px; height: auto; border-radius: 28px; border: 5px solid #fff; box-shadow: 0 26px 60px rgb(4 10 32 / 0.5); }
-  .portrait::before { content: ""; position: absolute; inset: 14px -14px -14px 14px; border-radius: 28px; border: 4px solid var(--gold); z-index: -1; }
-  .portrait::after { content: ""; position: absolute; left: -22px; top: 24px; width: 44px; height: 44px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 8px rgb(245 166 35 / 0.25); }
-  @media (max-width: 860px) {
-    .hero { gap: 24px; align-items: center; }
-    .portrait { margin: 0 12px 12px 0; }
-    .portrait img { width: clamp(150px, 27vw, 200px); border-width: 4px; border-radius: 22px; }
-    .portrait::before { inset: 12px -12px -12px 12px; border-radius: 22px; }
-    .portrait::after { width: 32px; height: 32px; left: -16px; top: 18px; }
-    .kicker { font-size: 0.6875rem; padding: 8px 14px; margin-bottom: 18px; }
-  }
-  @media (max-width: 519px) {
-    .hero { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 30px; }
-    .portrait { order: -1; margin: 0 12px 12px 12px; }
-    .portrait img { width: 170px; }
-    .statement, .lede { margin-inline: auto; }
-    .actions { justify-content: center; }
-  }
-
-  /* read pileup */
-  .pileup { background: var(--deep); overflow: hidden; }
-  .pileup pre { margin: 0; padding: 18px 0 12px; font: 400 0.8438rem/1.6 var(--mono); color: #6577a6; white-space: pre; letter-spacing: 0.22em; }
-  .pileup .ref { color: #e8f3f5; font-weight: 500; }
-  .pileup .v { background: rgb(245 166 35 / 0.22); color: var(--gold); font-weight: 500; border-radius: 3px; }
-  .pileup .lab { letter-spacing: 0.02em; color: #8fb4ff; }
-  .pileup figcaption { font: 400 0.75rem var(--mono); color: #9aa8cc; padding-bottom: 14px; }
-
-  /* card base */
-  .entry, .service, .story, .kit div, .impact li, .plain li, .timeline li {
-    background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); box-shadow: var(--shadow);
-    transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease), border-color 0.3s, background 0.3s;
-  }
-  .entry:hover, .service:hover, .story:hover, .impact li:hover { transform: translateY(-5px); box-shadow: var(--shadow-lift); border-color: color-mix(in srgb, var(--accent) 35%, var(--line)); }
-  h3 { font: 700 1.4375rem/1.22 var(--display); color: var(--heading); }
-
-  /* counters */
-  .impact { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--gap); padding: 0; margin-top: clamp(32px, 5vw, 56px); list-style: none; }
-  .impact li { padding: 26px 26px 24px; border-top: 4px solid var(--gold); text-align: center; }
-  .impact b { display: block; font: 800 clamp(2.75rem, 5vw, 3.5rem)/1 var(--display); color: var(--accent); font-variant-numeric: tabular-nums; }
-  .impact span { display: block; margin-top: 10px; font-size: 0.9375rem; line-height: 1.45; color: var(--muted); }
-  .impact li[hidden] { display: none; }
-
-  /* marquee */
-  .orgs { padding-top: clamp(40px, 6vw, 64px); overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
-  .orgs p { font-weight: 700; font-size: 0.8125rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent-2); margin-bottom: 20px; text-align: center; }
-  .belt { display: flex; gap: 14px; width: max-content; padding: 6px 7px 18px; list-style: none; }
-  .belt li { display: flex; align-items: center; gap: 12px; font: 700 1.0625rem/1 var(--display); white-space: nowrap; padding: 9px 26px 9px 10px; border: 1px solid var(--line); border-radius: var(--pill); background: var(--panel); color: var(--heading); box-shadow: 0 8px 22px rgb(20 41 107 / 0.07); }
-  .belt li i { flex: none; width: 46px; height: 46px; border-radius: 50%; background: var(--grad); color: #fff; display: grid; place-items: center; font: 800 0.6875rem/1 var(--body); letter-spacing: 0.02em; box-shadow: inset 0 0 0 2px var(--gold); }
-
-  /* focus cards */
-
-  /* about */
-  section > h2.fancy { flex-direction: column; max-width: none; gap: 6px; margin-bottom: 30px; }
-  section > h2.fancy::before { order: 5; margin-top: 18px; width: 96px; }
-  .fancy .eyebrow { margin-bottom: 10px; }
-  .fancy .l1 { font: 500 clamp(1.25rem, 3.2vw, 2rem)/1.2 var(--mono); letter-spacing: -0.02em; text-transform: none; color: var(--accent); background: var(--soft); border: 1px solid var(--line); border-radius: var(--r-sm); padding: 8px 18px; }
-  .fancy .l1::before { content: "> "; color: var(--accent-2); }
-  .fancy .l1::after { content: ""; display: inline-block; width: 0.55em; height: 1.05em; margin-left: 6px; vertical-align: -0.15em; background: var(--gold); }
-  .fancy .l2 { font: italic 800 clamp(2.1rem, 5.4vw, 3.75rem)/1.1 var(--display); text-wrap: balance; letter-spacing: -0.02em; text-transform: none; color: var(--heading); margin-top: 8px; }
-  .fancy .l2 em { background: linear-gradient(95deg, #f5a623, #ff6a1a); -webkit-background-clip: text; background-clip: text; color: transparent; text-decoration: underline wavy var(--gold) 3px; text-underline-offset: 0.16em; padding-inline: 0.04em; }
-  .helixband { background: var(--grad); border-radius: var(--pill); padding: 10px 36px; margin-bottom: 0; box-shadow: var(--shadow); border: 3px solid var(--gold); overflow: hidden; }
-  #helix { width: 100%; height: 92px; }
-  @media (max-width: 860px) { .helixband { padding: 8px 20px; } }
-
-  /* projects and research */
-  .entry { padding: clamp(24px, 3vw, 36px); }
-  #projects .entry:first-child { grid-column: 1 / -1; border-top: 4px solid var(--gold); }
-  .entry p.meta { font: 500 0.8125rem var(--mono); color: var(--accent-2); margin-top: 10px; }
-  .entry ul { max-width: 70ch; margin-top: 14px; padding-left: 1.1em; color: color-mix(in srgb, var(--ink) 82%, var(--muted)); font-size: 0.9844rem; }
-  .entry li { margin-top: 8px; }
-  .entry li::marker { color: var(--variant); }
-  .repo { display: inline-flex; margin-top: 22px; font-weight: 700; font-size: 0.875rem; text-decoration: none; padding: 10px 20px; border-radius: var(--pill); background: var(--brand); color: #fff; transition: background 0.2s, color 0.2s; }
-  .repo:hover { background: var(--gold); color: #1b1200; }
-  .entry .flow { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; padding: 0; list-style: none; font: 500 0.75rem var(--mono); max-width: none; }
-  .entry .flow li { margin: 0; padding: 6px 12px; border: 1px solid var(--line); border-radius: var(--pill); background: var(--soft); color: var(--heading); }
-  .entry .flow li.end { border-color: var(--variant); background: var(--chip-bg); color: var(--chip-ink); }
-  .bars { display: grid; gap: 10px; margin-top: 18px; max-width: 520px; font: 500 0.8125rem var(--mono); }
-  .bar { display: grid; grid-template-columns: 7.5em 1fr 3.2em; gap: 10px; align-items: center; }
-  .bar i { height: 10px; background: var(--soft); border-radius: var(--pill); overflow: hidden; }
-  .bar i b { display: block; height: 100%; background: var(--accent); border-radius: var(--pill); }
-  .bar.low i b { background: var(--gold); }
-  .bar span:last-child { text-align: right; font-variant-numeric: tabular-nums; }
-  .bars small { color: var(--muted); font-size: 0.75rem; }
-  .stat { display: flex; gap: 14px; align-items: baseline; margin-top: 20px; font: 500 0.8125rem var(--mono); color: var(--muted); }
-  .stat strong { font: 800 2.5rem/1 var(--display); color: var(--accent); font-variant-numeric: tabular-nums; }
-
-  /* consultancy */
-  .intro { max-width: 60ch; margin: -22px auto 40px; font-size: 1.125rem; color: var(--muted); text-align: center; }
-  .service { padding: 30px 28px 26px; display: flex; flex-direction: column; gap: 12px; }
-  .service svg { width: 58px; height: 58px; padding: 12px; color: #fff; background: var(--grad); border-radius: 18px; }
-  .service h3 { font-size: 1.25rem; margin-top: 8px; }
-  .service p { font-size: 0.9688rem; color: var(--muted); flex: 1; }
-  .service a { font-weight: 700; font-size: 0.875rem; text-decoration: none; }
-  .service a:hover { text-decoration: underline; }
-
-  /* stories */
-  .story { padding: 0 28px 28px; overflow: hidden; }
-  .story::before { content: ""; display: block; height: 8px; margin: 0 -28px 24px; background: var(--grad); }
-  .story .tag, .timeline time { display: inline-block; font-weight: 700; font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--chip-ink); background: var(--chip-bg); border-radius: var(--pill); padding: 6px 12px; }
-  .story .tag { margin-bottom: 14px; }
-  .story h3 { font-size: 1.3125rem; }
-  .story p:not(.tag) { margin-top: 12px; font-size: 0.9688rem; color: var(--muted); }
-
-  /* toolkit, education */
-  .kit div { padding: 22px 24px; border-left: 4px solid var(--gold); }
-  .kit dt { font-weight: 700; font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent-2); margin-bottom: 8px; }
-  .kit dd { color: color-mix(in srgb, var(--ink) 82%, var(--muted)); }
-  .plain { list-style: none; padding: 0; }
-  .plain li { padding: 22px 24px; }
-  .plain span { display: block; margin-top: 6px; font: 500 0.8125rem var(--mono); color: var(--muted); }
-
-  /* funding */
-  .award { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(20px, 4vw, 40px); align-items: center; max-width: 860px; margin-inline: auto; padding: clamp(26px, 4vw, 44px); background: var(--grad); color: #fff; border-radius: 32px; border: 3px solid var(--gold); box-shadow: var(--shadow-lift); position: relative; overflow: hidden; }
-  .award::after { content: ""; position: absolute; right: -70px; top: -70px; width: 220px; height: 220px; border-radius: 50%; border: 34px solid rgb(245 166 35 / 0.16); }
-  .medal { width: 104px; height: 104px; border-radius: 50%; background: var(--gold); color: var(--deep); display: grid; place-items: center; box-shadow: 0 0 0 10px rgb(245 166 35 / 0.22); }
-  .medal svg { width: 58px; height: 58px; }
-  .award .yr { display: inline-block; margin-bottom: 10px; font-weight: 700; font-size: 0.8125rem; letter-spacing: 0.1em; color: var(--deep); background: var(--gold); border-radius: var(--pill); padding: 4px 14px; }
-  .award h3 { font: 800 clamp(1.6rem, 3.4vw, 2.25rem)/1.12 var(--display); color: #fff; }
-  .award .by { margin-top: 8px; font-weight: 700; color: var(--gold); }
-  .award p:not(.yr):not(.by) { margin-top: 10px; color: #dde3f5; max-width: 56ch; position: relative; z-index: 1; }
-  @media (max-width: 600px) { .award { grid-template-columns: 1fr; } .medal { width: 80px; height: 80px; } .medal svg { width: 44px; height: 44px; } }
-
-  /* milestones */
-  .timeline { list-style: none; margin-inline: auto; padding: 0 0 0 34px; max-width: 780px; position: relative; display: grid; gap: 18px; }
-  .timeline::before { content: ""; position: absolute; left: 9px; top: 8px; bottom: 8px; width: 3px; border-radius: 3px; background: linear-gradient(var(--gold), var(--brand)); }
-  .timeline li { position: relative; padding: 20px 24px; }
-  .timeline li::before { content: ""; position: absolute; left: -33px; top: 24px; width: 15px; height: 15px; border-radius: 50%; background: var(--gold); border: 4px solid var(--paper); box-shadow: 0 0 0 2px var(--gold); }
-  .timeline time { margin-bottom: 10px; }
-  .timeline h3 { font-size: 1.1875rem; }
-  .timeline p { margin-top: 6px; font-size: 0.9688rem; color: var(--muted); }
-  .timeline a { font-weight: 700; }
-
-  /* contact band */
-  .contact { margin-top: var(--section); padding-block: clamp(56px, 8vw, 88px); background: var(--grad); color: #fff; text-align: center; }
-  .contact h2 { font-weight: 700; font-size: 0.8125rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); margin-bottom: 18px; }
-  .contact h3 { font: 800 clamp(1.6rem, 3.6vw, 2.5rem)/1.15 var(--display); max-width: 24ch; margin-inline: auto; color: #fff; }
-  .contact p { color: #dde3f5; max-width: 62ch; margin: 16px auto 0; }
-  .contact a { color: #fff; }
-
-  /* footer */
-  footer { background: linear-gradient(135deg, #060e2a, #0a1740); color: #c7cfe6; font-size: 0.9375rem; }
-  .foot { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 36px 56px; padding-block: 48px 36px; }
-  .foot .links { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px 20px; }
-  @media (max-width: 560px) { .foot .links { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  .foot h4 { font: 700 1.125rem var(--display); color: #fff; margin-bottom: 14px; }
-  .foot h4::after { content: ""; display: block; width: 36px; height: 3px; background: var(--gold); margin-top: 10px; border-radius: 3px; }
-  .foot p { max-width: 40ch; }
-  .foot ul { list-style: none; padding: 0; display: grid; gap: 8px; }
-  .foot a { color: #c7cfe6; text-decoration: none; overflow-wrap: anywhere; }
-  .foot a:hover { color: var(--gold); }
-  .foot .contacts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 24px; }
-  .contacts li { display: grid; grid-template-columns: 42px minmax(0, 1fr); gap: 14px; align-items: center; }
-  .contacts .ci { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; background: rgb(245 166 35 / 0.14); border: 1px solid rgb(245 166 35 / 0.45); color: var(--gold); transition: background 0.2s, color 0.2s; }
-  .contacts li:hover .ci { background: var(--gold); color: var(--deep); }
-  .contacts .ci svg { width: 21px; height: 21px; }
-  .contacts small { display: block; font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #9aa8cc; line-height: 1.3; }
-  .legal { border-top: 1px solid rgb(255 255 255 / 0.12); padding-block: 18px 26px; display: flex; flex-wrap: wrap; gap: 6px 24px; justify-content: space-between; font-size: 0.8125rem; color: #9aa8cc; }
-  @media (max-width: 860px) { .foot { grid-template-columns: 1fr; } }
-  @media (max-width: 560px) { .foot .contacts { grid-template-columns: 1fr; } }
-}
-
-@layer motion {
-  @media (prefers-reduced-motion: no-preference) {
-    .bgshow canvas, .bgshow canvas:first-child { opacity: 0; animation: scene 40s linear infinite; }
-    .bgshow canvas:nth-child(1) { animation-delay: -2s; }
-    .bgshow canvas:nth-child(2) { animation-delay: -32s; }
-    .bgshow canvas:nth-child(3) { animation-delay: -22s; }
-    .bgshow canvas:nth-child(4) { animation-delay: -12s; }
-    .hero-slider.off .bgshow canvas { animation-play-state: paused; }
-    .pileup .v { animation: call 2.4s ease-in-out 0.6s 2; }
-    .fancy .l1::after { animation: blink 1.1s steps(1) infinite; }
-    .belt.run { animation: belt 48s linear infinite; }
-    .orgs:hover .belt.run, .orgs:focus-within .belt.run { animation-play-state: paused; }
-
-    /* scroll-driven: progress bar and card reveal, no JavaScript */
-    @supports (animation-timeline: view()) {
-      .progress { display: block; position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 30; background: var(--gold); transform-origin: 0 50%; scale: 0 1; animation: grow linear both; animation-timeline: scroll(root block); }
-      :is(.entry, .service, .story, .kit div, .plain li, .timeline li, .award, .helixband) {
-        animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 60%;
-      }
-    }
-  }
-  @keyframes scene {
-    0% { opacity: 0; transform: scale(1) translate(0, 0); }
-    5%, 24% { opacity: 0.5; }
-    30%, 100% { opacity: 0; transform: scale(1.1) translate(-2.5%, -2%); }
-  }
-  @keyframes call { 50% { background: var(--gold); color: var(--deep); } }
-  @keyframes blink { 50% { opacity: 0; } }
-  @keyframes belt { to { transform: translateX(calc(-50% - 7px)); } }
-  @keyframes grow { to { scale: 1 1; } }
-  @keyframes rise { from { opacity: 0.3; translate: 0 26px; scale: 0.985; } to { opacity: 1; translate: 0 0; scale: 1; } }
-
-  /* the visitor's own pause switch */
-  :root[data-motion="off"] :is(.bgshow canvas, .belt.run, .fancy .l1::after, .pileup .v) { animation-play-state: paused; }
-  :root[data-motion="off"] :is(.entry, .service, .story, .kit div, .plain li, .timeline li, .award, .helixband) { animation: none; }
-  :root[data-motion="off"] { scroll-behavior: auto; }
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    .belt { flex-wrap: wrap; width: auto; justify-content: center; }
-    #motion-toggle { display: none; }
-  }
-  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.35s; }
-}
-
-.hero h1 + .kicker { margin: 20px 0 0; }
-.hero .kicker + .statement { margin-top: 20px; }
-
-/* review pass: research cards keep their own height, lead project gets a feature column, back-to-top */
-#research .stack { align-items: start; }
-@media (min-width: 861px) {
-  #projects .entry:first-child { display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, 0.42fr); column-gap: clamp(24px, 4vw, 56px); align-items: start; }
-  #projects .entry:first-child > * { grid-column: 1; }
-  #projects .entry:first-child > .repo { justify-self: start; }
-  #projects .entry:first-child > .stat { grid-column: 2; grid-row: 1 / span 5; align-self: stretch; flex-direction: column; align-items: center; justify-content: center; gap: 12px; margin: 0; padding: 28px 24px; text-align: center; background: var(--grad); border-radius: 20px; color: #dde3f5; font-size: 0.8125rem; }
-  #projects .entry:first-child > .stat strong { font-size: clamp(3rem, 5vw, 4.25rem); color: var(--gold); }
-}
-.totop { position: fixed; right: clamp(14px, 3vw, 28px); bottom: clamp(14px, 3vw, 28px); z-index: 9; width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: var(--brand); color: #fff; border: 2px solid var(--gold); box-shadow: var(--shadow-lift); opacity: 0; visibility: hidden; translate: 0 12px; transition: opacity 0.3s, translate 0.3s var(--ease), visibility 0.3s, background 0.2s, color 0.2s; }
-.totop svg { width: 22px; height: 22px; }
-.totop:hover { background: var(--gold); color: var(--deep); }
-:root[data-scrolled] .totop { opacity: 1; visibility: visible; translate: 0 0; }
-@media print { .totop { display: none; } }
-
-#contacts { scroll-margin-top: 120px; border-radius: 18px; }
-#contacts:target { animation: spot 2.2s ease-out 1; }
-@keyframes spot { 0%, 40% { box-shadow: 0 0 0 14px rgb(245 166 35 / 0.16), 0 0 0 15px rgb(245 166 35 / 0.7); } 100% { box-shadow: 0 0 0 14px rgb(245 166 35 / 0), 0 0 0 15px rgb(245 166 35 / 0); } }
-@media (prefers-reduced-motion: reduce) { #contacts:target { animation: none; outline: 2px solid var(--gold); outline-offset: 12px; } }
-
-/* audience pass: about text, spacing between reordered blocks */
-.about-text { max-width: 68ch; margin: 34px auto 0; text-align: center; }
-.about-text p { color: var(--muted); font-size: 1.0938rem; margin-top: 14px; }
-.about-text .aim { font: 600 clamp(1.3rem, 2.6vw, 1.7rem)/1.3 var(--display); color: var(--heading); margin-top: 0; }
-.impact-wrap { padding-top: var(--section); }
-.impact-wrap .impact { margin-top: 0; }
-.impact-wrap + section { padding-top: clamp(40px, 5vw, 64px); }
-.orgs { padding-top: var(--section); }
-.tint + .contact { margin-top: 0; }
-.help-cta { text-align: center; margin-top: 34px; }
-.help-cta .repo { margin-top: 0; padding: 13px 28px; font-size: 0.9375rem; }
-
-/* photo gallery in STEM Stories */
-.gallery { display: grid; grid-template-columns: 2fr 1fr 1fr; grid-template-rows: repeat(2, clamp(170px, 19vw, 250px)); gap: var(--gap); margin-bottom: var(--gap); }
-.gallery figure { position: relative; overflow: hidden; border-radius: var(--r); box-shadow: var(--shadow); background: var(--deep); }
-.gallery .g-wide { grid-row: 1 / span 2; }
-.gallery .g-tall { grid-row: 1 / span 2; }
-.gallery img { width: 100%; height: 100%; object-fit: cover; transition: scale 0.7s var(--ease); }
-.gallery .g-tall img { object-position: 50% 30%; }
-.gallery figure:nth-child(3) img { object-position: 50% 22%; }
-.gallery figure:hover img { scale: 1.05; }
-.gallery figcaption { position: absolute; inset: auto 0 0 0; padding: 38px 16px 14px; font-size: 0.8125rem; font-weight: 600; line-height: 1.35; color: #fff; background: linear-gradient(transparent, rgb(6 14 42 / 0.88)); }
-.gallery figure::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 -4px 0 var(--gold); pointer-events: none; }
-@media (max-width: 760px) {
-  .gallery { grid-template-columns: 1fr 1fr; grid-template-rows: auto; grid-auto-rows: clamp(150px, 44vw, 260px); gap: 10px; }
-  .gallery .g-wide { grid-column: 1 / -1; grid-row: auto; aspect-ratio: 4 / 3; }
-  .gallery .g-tall { grid-row: span 2; }
-  .gallery figcaption { font-size: 0.75rem; padding: 30px 12px 12px; }
-}
-
-/* purpose cards: illustrated panel over a quiet body */
-.focus { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-@media (max-width: 899px) {
-  .focus { gap: 12px; }
-  .focus .pcard { border-radius: 18px; }
-  .focus .pbody { padding: 14px 14px 16px; gap: 7px; }
-  .focus .pbody .verb { font-size: 0.625rem; padding: 4px 9px; letter-spacing: 0.1em; }
-  .focus .pbody h3 { font-size: 1rem; line-height: 1.2; min-height: 2.4em; }
-  .focus .pbody p { font-size: 0.8125rem; line-height: 1.5; min-height: 0; }
-  .focus .chips { display: none; }
-  .focus .pbody .go { font-size: 0.8125rem; margin-top: 2px; }
-}
-@media (max-width: 519px) {
-  .focus { gap: 8px; }
-  .focus .pcard { border-radius: 14px; }
-  .focus .pbody { padding: 10px 10px 12px; gap: 6px; }
-  .focus .pbody .verb { font-size: 0.5625rem; padding: 3px 7px; }
-  .focus .pbody h3 { font-size: 0.8125rem; min-height: 3.6em; }
-  .focus .pbody p { display: none; }
-  .focus .pbody .go { font-size: 0.75rem; }
-}
-.pcard { display: flex; flex-direction: column; background: var(--panel); border: 1px solid var(--line); border-radius: 26px; overflow: hidden; text-decoration: none; color: var(--ink); box-shadow: var(--shadow); transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease), border-color 0.3s; }
-.pcard:hover { transform: translateY(-8px); box-shadow: var(--shadow-lift); border-color: var(--gold); }
-.pcard .art { display: block; background: var(--grad); position: relative; overflow: hidden; }
-.pcard .art::after { content: ""; position: absolute; inset: 0; background: radial-gradient(120% 90% at 100% 0%, rgb(245 166 35 / 0.22), transparent 55%); pointer-events: none; }
-.pcard .art svg { width: 100%; height: auto; transition: scale 0.6s var(--ease); }
-.pcard:hover .art svg { scale: 1.06; }
-.pcard .cap { font: 500 10px var(--mono); fill: #c7cfe6; letter-spacing: 0.06em; }
-.pcard .term { font: 500 11.5px var(--mono); fill: #dbe5ff; }
-.pcard .term .pr { fill: #f5a623; }
-.pbody { display: flex; flex-direction: column; gap: 10px; padding: 24px 26px 26px; flex: 1; }
-.pbody .verb { align-self: flex-start; font: 700 0.75rem var(--body); letter-spacing: 0.14em; text-transform: uppercase; color: var(--chip-ink); background: var(--chip-bg); border-radius: var(--pill); padding: 5px 13px; }
-.pbody h3 { font-size: 1.4375rem; }
-.pbody p { color: var(--muted); font-size: 0.9688rem; flex: 1; min-height: 4.9em; }
-.pbody h3 { min-height: 1.25em; }
-.pathway { max-width: 100%; }
-.chips { display: flex; flex-wrap: nowrap; gap: 5px; margin-top: 4px; overflow: hidden; }
-.chips i { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 500 0.6875rem var(--mono); font-style: normal; color: var(--heading); background: var(--soft); border: 1px solid var(--line); border-radius: var(--pill); padding: 4px 8px; }
-.pbody .go { margin-top: 8px; font-weight: 700; font-size: 0.9063rem; color: var(--accent-2); display: inline-flex; gap: 8px; align-items: center; }
-.pbody .go b { transition: translate 0.3s var(--ease); }
-.pcard:hover .go b { translate: 6px 0; }
-.gbar, .nping { transform-box: fill-box; }
-.gbar { transform-origin: 50% 100%; }
-.nping { fill: none; stroke: #f5a623; stroke-width: 2; transform-origin: center; opacity: 0; }
-@media (prefers-reduced-motion: no-preference) {
-  .gbar { animation: bar 3.4s ease-in-out infinite alternate; animation-delay: var(--d); }
-  .tcur { animation: blink 1.1s steps(1) infinite; }
-  .nping { animation: wave 2.4s ease-out infinite; animation-delay: var(--d, 0s); }
-  @supports (animation-timeline: view()) { .pcard { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; } }
-}
-@keyframes bar { from { scale: 1 0.62; } to { scale: 1 1; } }
-@keyframes wave { 0% { scale: 1; opacity: 0.8; } 100% { scale: 5; opacity: 0; } }
-:root[data-motion="off"] :is(.gbar, .tcur, .nping) { animation-play-state: paused; }
-:root[data-motion="off"] .pcard { animation: none; }
-
-/* "One Purpose" title: flanking rules, two-weight lettering */
-section > h2.purpose { flex-direction: row; justify-content: center; align-items: center; gap: clamp(14px, 3vw, 30px); max-width: none; }
-section > h2.purpose::before { content: none; }
-.purpose .p-text { font: 800 clamp(2.4rem, 6vw, 4rem)/1.05 var(--display); letter-spacing: -0.025em; text-transform: none; color: var(--heading); white-space: nowrap; }
-.purpose .p-text i { font-weight: 600; background: linear-gradient(95deg, #f5a623, #ff6a1a); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: 0.06em; }
-.purpose .p-rule { position: relative; flex: 1; max-width: 240px; height: 2px; background: linear-gradient(90deg, transparent, var(--gold)); transform-origin: 100% 50%; }
-.purpose .p-rule:last-child { background: linear-gradient(90deg, var(--gold), transparent); transform-origin: 0 50%; }
-.purpose .p-rule::after { content: ""; position: absolute; right: -5px; top: -4px; width: 10px; height: 10px; background: var(--gold); rotate: 45deg; }
-.purpose .p-rule:last-child::after { right: auto; left: -5px; }
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .purpose .p-rule { animation: draw linear both; animation-timeline: view(); animation-range: entry 20% cover 30%; }
-  }
-}
-@keyframes draw { from { scale: 0 1; opacity: 0; } to { scale: 1 1; opacity: 1; } }
-:root[data-motion="off"] .purpose .p-rule { animation: none; }
-
-/* pathway graphic above the focus cards */
-#focus > h2 { margin-bottom: 18px; }
-.pathway { margin: 0 0 22px; }
-.pathway svg { width: 100%; height: auto; overflow: visible; }
-.ptrack { fill: none; stroke: var(--line); stroke-width: 4; stroke-linecap: round; }
-.pflow { fill: none; stroke: url(#pg); stroke-width: 4; stroke-linecap: round; stroke-dasharray: 14 16; }
-.ppulse { display: none; fill: #f5a623; filter: drop-shadow(0 0 8px #f5a623); }
-.phalo { fill: none; stroke: #f5a623; stroke-width: 2; opacity: 0.4; transform-box: fill-box; transform-origin: center; }
-.pnode text { font: 700 15px var(--body); letter-spacing: 0.08em; text-transform: uppercase; fill: var(--heading); }
-@media (prefers-reduced-motion: no-preference) {
-  .pflow { animation: flow 1.5s linear infinite; }
-  .phalo { animation: ping 2.4s ease-out infinite; animation-delay: var(--d); }
-  @supports (offset-path: path("M0 0")) {
-    .ppulse { display: block; offset-path: path("M0 96 C76 96 84 58 160 58 S416 96 500 96 S756 58 840 58 S944 96 1000 96"); animation: travel 6s linear infinite; }
-  }
-}
-@keyframes flow { to { stroke-dashoffset: -30; } }
-@keyframes ping { 0% { scale: 0.8; opacity: 0.55; } 100% { scale: 1.3; opacity: 0; } }
-@keyframes travel { from { offset-distance: 0%; } to { offset-distance: 100%; } }
-:root[data-motion="off"] :is(.pflow, .phalo, .ppulse) { animation-play-state: paused; }
-@media (max-width: 640px) { .pathway { display: none; } }
-
-/* graphical "Yes" seal above the My Call heading */
-.fancy .yes { display: block; width: clamp(112px, 14vw, 148px); margin-bottom: 14px; filter: drop-shadow(0 14px 26px rgb(245 138 26 / 0.35)); }
-.fancy .yes svg { width: 100%; height: auto; overflow: visible; }
-.fancy .yes text { text-transform: none; letter-spacing: 0; }
-.yes-orbit, .yes-halo { transform-box: fill-box; transform-origin: center; }
-.yes-tick { stroke-dasharray: 1; stroke-dashoffset: 0; }
-@media (prefers-reduced-motion: no-preference) {
-  .yes-orbit { animation: spin 22s linear infinite; }
-  .yes-halo { animation: halo 2.8s ease-in-out infinite; }
-  .yes-tick { animation: tick 3.6s ease-in-out infinite; }
-}
-@keyframes halo { 50% { scale: 1.16; opacity: 0.05; } }
-@keyframes tick { 0%, 12% { stroke-dashoffset: 1; } 34%, 100% { stroke-dashoffset: 0; } }
-:root[data-motion="off"] :is(.yes-orbit, .yes-halo, .yes-tick) { animation-play-state: paused; }
-:root[data-motion="off"] .yes-tick { animation: none; }
-
-/* work-with-me band: network canvas, orbit rings, entrance */
-.contact { position: relative; overflow: hidden; isolation: isolate; }
-#net { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; z-index: -1; }
-.contact::after { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(60% 75% at 50% 50%, rgb(10 23 64 / 0.72), transparent 78%); }
-.ring { position: absolute; z-index: -1; border-radius: 50%; border: 2px dashed rgb(245 166 35 / 0.5); }
-.ring::after { content: ""; position: absolute; top: -8px; left: 50%; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 18px 4px rgb(245 166 35 / 0.55); }
-.ring.r1 { width: 340px; height: 340px; left: -110px; top: -120px; }
-.ring.r2 { width: 460px; height: 460px; right: -170px; bottom: -220px; border-color: rgb(255 255 255 / 0.28); }
-.ring.r2::after { background: #fff; box-shadow: 0 0 18px 4px rgb(255 255 255 / 0.5); }
-.contact h3 em { font-style: normal; color: var(--gold); }
-@media (prefers-reduced-motion: no-preference) {
-  .ring.r1 { animation: spin 38s linear infinite; }
-  .ring.r2 { animation: spin 56s linear infinite reverse; }
-  .contact h2 { animation: pulse 3.2s ease-in-out infinite; }
-  @supports (animation-timeline: view()) {
-    .contact h3, .contact p { animation: rise linear both; animation-timeline: view(); animation-range: entry 10% cover 32%; }
-  }
-}
-@keyframes spin { to { rotate: 360deg; } }
-@keyframes pulse { 50% { letter-spacing: 0.2em; opacity: 0.75; } }
-:root[data-motion="off"] :is(.ring, .contact h2) { animation-play-state: paused; }
-:root[data-motion="off"] :is(.contact h3, .contact p) { animation: none; }
-
-@media print {
-  .strip, .topbar, .bgshow, .pileup, .orgs, .helixband, .actions, .progress, footer { display: none !important; }
-  .hero-slider, .contact, .award { background: none !important; color: #000 !important; }
-  .hero-slider *, .contact *, .award * { color: #000 !important; }
-  section { padding-top: 24px; break-inside: avoid; }
-  .entry, .service, .story, .timeline li { box-shadow: none; break-inside: avoid; }
-}
-</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Mugambi Isaiah Alois", "jobTitle": "Bioinformatician", "description": "MSc Bioinformatics and Genomic Medicine student at Aston University, building reproducible NGS workflows.", "address": {"@type": "PostalAddress", "addressLocality": "Birmingham", "addressCountry": "GB"}, "affiliation": {"@type": "CollegeOrUniversity", "name": "Aston University"}, "alumniOf": {"@type": "CollegeOrUniversity", "name": "Jaramogi Oginga Odinga University of Science and Technology"}, "knowsAbout": ["Bioinformatics", "Genomic medicine", "Next-generation sequencing", "Variant calling", "Nextflow", "Python", "R"], "sameAs": ["https://github.com/Mugambi24", "https://www.linkedin.com/in/mugambi-isaiah-230593150/"]}</script>
+<script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);if(localStorage.getItem('motion')==='off')document.documentElement.setAttribute('data-motion','off')}catch(e){}</script>
+<link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <a class="skip" href="#main">Skip to content</a>
 <div class="progress" aria-hidden="true"></div>
 <div class="strip"><div class="wrap">
@@ -561,14 +36,14 @@ section > h2.purpose::before { content: none; }
   </span>
 </div></div>
 <header class="topbar"><div class="wrap top">
-  <nav aria-label="Sections">
-    <a href="#about">About</a>
-    <a href="#projects">Projects</a>
-    <a href="#research">Research</a>
-    <a href="#education">Education</a>
-    <a href="#stem-stories">STEM Stories</a>
-    <a href="#consultancy">Collaborate</a>
-    <a class="pill" href="#contacts">Get in touch</a>
+  <nav aria-label="Main">
+    <a href="index.html" aria-current="page">Home</a>
+    <a href="about.html">About</a>
+    <a href="research.html">Research</a>
+    <a href="projects.html">Projects</a>
+    <a href="stem-stories.html">STEM Stories</a>
+    <a href="collaborate.html">Collaborate</a>
+    <a class="pill" href="contact.html">Get in touch</a>
   </nav>
 </div></header>
 
@@ -587,9 +62,9 @@ section > h2.purpose::before { content: none; }
   <p class="statement">I build reproducible genomic workflows, from raw reads to variant calls.</p>
   <p class="lede">MSc Bioinformatics and Genomic Medicine student at Aston University and Allan and Nesta Ferguson Scholar. Looking for a clinical bioinformatics role or a funded PhD from September 2027.</p>
   <div class="actions">
-    <a class="btn solid" href="#about">Meet Isaiah</a>
-    <a class="btn" href="#projects">Explore my work</a>
-    <a class="btn" href="#consultancy">Collaborate</a>
+    <a class="btn solid" href="about.html">Meet Isaiah</a>
+    <a class="btn" href="projects.html">Explore my work</a>
+    <a class="btn" href="contact.html">Get in touch</a>
   </div>
  </div>
  <figure class="portrait"><img src="photo.jpg" width="250" height="303" decoding="async" fetchpriority="high" alt="Portrait of Mugambi Isaiah"></figure>
@@ -604,25 +79,6 @@ section > h2.purpose::before { content: none; }
 </figure>
 
 <div class="wrap">
-
-<section id="about">
-  <h2 class="fancy"><span class="yes" role="img" aria-label="Yes"><svg viewBox="0 0 140 140" aria-hidden="true">
-      <defs><linearGradient id="yg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffc45c"/><stop offset="1" stop-color="#f58a1a"/></linearGradient></defs>
-      <circle class="yes-orbit" cx="70" cy="70" r="64" fill="none" stroke="#f5a623" stroke-width="2" stroke-dasharray="3 9" stroke-linecap="round"/>
-      <circle class="yes-halo" cx="70" cy="70" r="52" fill="#f5a623" opacity="0.18"/>
-      <circle cx="70" cy="70" r="46" fill="url(#yg)"/>
-      <circle cx="70" cy="70" r="40" fill="none" stroke="#0a1740" stroke-opacity="0.28" stroke-width="1.5"/>
-      <text x="70" y="82" text-anchor="middle" font-family="'Source Serif 4', Georgia, serif" font-style="italic" font-weight="800" font-size="36" fill="#0a1740">Yes</text>
-      <circle cx="108" cy="104" r="17" fill="#0a1740" stroke="#fff" stroke-width="3"/>
-      <path class="yes-tick" d="M100 104l6 6 11-12" fill="none" stroke="#f5a623" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/>
-    </svg></span><span class="l1">Decoding life,</span><span class="l2">one <em>gene</em>, one <em>code</em> at a time.</span></h2>
-  <div class="helixband"><canvas id="helix" role="img" aria-label="Rotating DNA double helix"></canvas></div>
-  <div class="about-text">
-    <p class="aim">My aim is to bridge genomic data and clinical insight to advance precision medicine.</p>
-    <p>I'm an MSc Bioinformatics and Genomic Medicine student at Aston University and an Allan and Nesta Ferguson Scholar, with three years of molecular genetics lab research behind me. I build reproducible NGS workflows in Linux, Python and R, from raw reads to variant calls, and document them openly on GitHub.</p>
-    <p>I'm working towards clinical genomics, where careful analysis shortens the route from a patient's sequence to a diagnosis.</p>
-  </div>
-</section>
 
 <section id="focus">
   <h2 class="purpose"><span class="p-rule" aria-hidden="true"></span><span class="p-text"><i>One</i> Purpose</span><span class="p-rule" aria-hidden="true"></span></h2>
@@ -656,13 +112,13 @@ section > h2.purpose::before { content: none; }
     </svg>
   </div>
   <div class="focus">
-    <a class="pcard" href="#research">
+    <a class="pcard" href="research.html">
       <span class="art"><svg viewBox="0 0 320 150" aria-hidden="true"><path d="M22 118h276" stroke="#fff" stroke-opacity=".35" stroke-width="2" stroke-linecap="round"/><path d="M22 30v88" stroke="#fff" stroke-opacity=".35" stroke-width="2" stroke-linecap="round"/><g class="gbar" style="--d:0.0s"><rect x="34" y="84" width="24" height="34" rx="5" fill="#6f95ff"/><path d="M46 74v-12M40 62h12" stroke="#fff" stroke-opacity=".7" stroke-width="2" stroke-linecap="round"/></g><g class="gbar" style="--d:0.18s"><rect x="76" y="60" width="24" height="58" rx="5" fill="#6f95ff"/><path d="M88 50v-12M82 38h12" stroke="#fff" stroke-opacity=".7" stroke-width="2" stroke-linecap="round"/></g><g class="gbar" style="--d:0.36s"><rect x="118" y="72" width="24" height="46" rx="5" fill="#f5a623"/><path d="M130 62v-12M124 50h12" stroke="#fff" stroke-opacity=".7" stroke-width="2" stroke-linecap="round"/></g><g class="gbar" style="--d:0.54s"><rect x="160" y="36" width="24" height="82" rx="5" fill="#f5a623"/><path d="M172 26v-12M166 14h12" stroke="#fff" stroke-opacity=".7" stroke-width="2" stroke-linecap="round"/></g><g class="gbar" style="--d:0.72s"><rect x="202" y="54" width="24" height="64" rx="5" fill="#6f95ff"/><path d="M214 44v-12M208 32h12" stroke="#fff" stroke-opacity=".7" stroke-width="2" stroke-linecap="round"/></g><g class="gbar" style="--d:0.8999999999999999s"><rect x="244" y="78" width="24" height="40" rx="5" fill="#6f95ff"/><path d="M256 68v-12M250 56h12" stroke="#fff" stroke-opacity=".7" stroke-width="2" stroke-linecap="round"/></g><text x="298" y="138" text-anchor="end" class="cap">relative expression</text></svg></span>
       <span class="pbody"><span class="verb">Discover</span><h3>Research and discovery</h3><p>Three years of molecular genetics at the bench, now applied to genomic data at Aston University.</p>
         <span class="chips"><i>Gene expression</i><i>Proteins</i><i>R</i></span>
         <span class="go">Explore <b aria-hidden="true">→</b></span></span>
     </a>
-    <a class="pcard" href="#projects">
+    <a class="pcard" href="projects.html">
       <span class="art"><svg viewBox="0 0 320 150" aria-hidden="true"><rect x="18" y="16" width="284" height="118" rx="12" fill="#050b22" stroke="#fff" stroke-opacity=".18"/><circle cx="36" cy="32" r="4" fill="#f5a623"/><circle cx="50" cy="32" r="4" fill="#6f95ff"/><circle cx="64" cy="32" r="4" fill="#fff" fill-opacity=".5"/>
 <text class="term" x="34" y="62"><tspan class="pr">$</tspan> fastqc reads_1.fq.gz reads_2.fq.gz</text>
 <text class="term" x="34" y="84"><tspan class="pr">$</tspan> bwa mem ref.fa reads_*.fq.gz</text>
@@ -672,7 +128,7 @@ section > h2.purpose::before { content: none; }
         <span class="chips"><i>Nextflow</i><i>Python</i><i>Variants</i></span>
         <span class="go">Explore <b aria-hidden="true">→</b></span></span>
     </a>
-    <a class="pcard" href="#stem-stories">
+    <a class="pcard" href="stem-stories.html">
       <span class="art"><svg viewBox="0 0 320 150" aria-hidden="true"><circle class="nping" cx="160" cy="75" r="16"/><circle class="nping" style="--d:1.2s" cx="160" cy="75" r="16"/><path d="M160 75L88 44" stroke="#f5a623" stroke-opacity=".8" stroke-width="2"/><path d="M160 75L88 106" stroke="#f5a623" stroke-opacity=".8" stroke-width="2"/><path d="M160 75L160 28" stroke="#f5a623" stroke-opacity=".8" stroke-width="2"/><path d="M160 75L160 122" stroke="#f5a623" stroke-opacity=".8" stroke-width="2"/><path d="M160 75L232 44" stroke="#f5a623" stroke-opacity=".8" stroke-width="2"/><path d="M160 75L232 106" stroke="#f5a623" stroke-opacity=".8" stroke-width="2"/><path d="M88 44L40 26" stroke="#fff" stroke-opacity=".35" stroke-width="1.5"/><path d="M88 44L40 62" stroke="#fff" stroke-opacity=".35" stroke-width="1.5"/><path d="M88 106L40 88" stroke="#fff" stroke-opacity=".35" stroke-width="1.5"/><path d="M88 106L40 124" stroke="#fff" stroke-opacity=".35" stroke-width="1.5"/><path d="M232 44L280 26" stroke="#fff" stroke-opacity=".35" stroke-width="1.5"/><path d="M232 44L280 62" stroke="#fff" stroke-opacity=".35" stroke-width="1.5"/><path d="M232 106L280 88" stroke="#fff" stroke-opacity=".35" stroke-width="1.5"/><path d="M232 106L280 124" stroke="#fff" stroke-opacity=".35" stroke-width="1.5"/><path d="M160 28L118 14" stroke="#fff" stroke-opacity=".35" stroke-width="1.5"/><path d="M160 28L202 14" stroke="#fff" stroke-opacity=".35" stroke-width="1.5"/><path d="M160 122L118 136" stroke="#fff" stroke-opacity=".35" stroke-width="1.5"/><path d="M160 122L202 136" stroke="#fff" stroke-opacity=".35" stroke-width="1.5"/><circle cx="40" cy="26" r="4" fill="#fff" fill-opacity=".75"/><circle cx="40" cy="62" r="4" fill="#fff" fill-opacity=".75"/><circle cx="40" cy="88" r="4" fill="#fff" fill-opacity=".75"/><circle cx="40" cy="124" r="4" fill="#fff" fill-opacity=".75"/><circle cx="280" cy="26" r="4" fill="#fff" fill-opacity=".75"/><circle cx="280" cy="62" r="4" fill="#fff" fill-opacity=".75"/><circle cx="280" cy="88" r="4" fill="#fff" fill-opacity=".75"/><circle cx="280" cy="124" r="4" fill="#fff" fill-opacity=".75"/><circle cx="118" cy="14" r="4" fill="#fff" fill-opacity=".75"/><circle cx="202" cy="14" r="4" fill="#fff" fill-opacity=".75"/><circle cx="118" cy="136" r="4" fill="#fff" fill-opacity=".75"/><circle cx="202" cy="136" r="4" fill="#fff" fill-opacity=".75"/><circle cx="88" cy="44" r="8" fill="#6f95ff" stroke="#fff" stroke-width="2"/><circle cx="88" cy="106" r="8" fill="#6f95ff" stroke="#fff" stroke-width="2"/><circle cx="160" cy="28" r="8" fill="#6f95ff" stroke="#fff" stroke-width="2"/><circle cx="160" cy="122" r="8" fill="#6f95ff" stroke="#fff" stroke-width="2"/><circle cx="232" cy="44" r="8" fill="#6f95ff" stroke="#fff" stroke-width="2"/><circle cx="232" cy="106" r="8" fill="#6f95ff" stroke="#fff" stroke-width="2"/><circle cx="160" cy="75" r="13" fill="#f5a623" stroke="#fff" stroke-width="3"/></svg></span>
       <span class="pbody"><span class="verb">Inspire</span><h3>Mentoring and outreach</h3><p>Guiding school scientists through their fair projects and training STEM teachers in Kenya since 2018.</p>
         <span class="chips"><i>Fairs</i><i>Experience AI</i><i>Robotics</i></span>
@@ -681,96 +137,22 @@ section > h2.purpose::before { content: none; }
   </div>
 </section>
 
-<section id="projects">
-  <h2>Projects</h2>
-  <div class="stack">
+<div class="impact-wrap"><ul class="impact" id="impact" aria-label="In numbers">
+    <li><b data-count="8" data-since="2018">8</b><span>years mentoring school scientists in Kenya</span></li>
+    <li data-reach="students" hidden><b data-count="0">0</b><span>students mentored through science fair projects</span></li>
+    <li data-reach="teachers" hidden><b data-count="0">0</b><span>STEM teachers trained</span></li>
+    <li><b data-count="3">3</b><span>years of molecular genetics lab research</span></li>
+    <li><b data-count="3">3</b><span>open bioinformatics projects on GitHub</span></li>
+  </ul></div>
 
-    <article class="entry">
-      <h3>EDA Protein Consequences: a scientific-computing benchmark for AI agents</h3>
-      <p class="meta">Nov 2026 · Python, Docker, pytest</p>
-      <ul>
-        <li>Authored a task that tests whether AI agents can derive EDA-A1/A2 protein consequences from phased variants, and infer isoform, haplotype and longitudinal RNA effects from synthetic assay data.</li>
-        <li>Wrote the Python reference solution (transcript reconstruction, UMI evidence, likelihood/EM inference, phasing posteriors) and an independent least-squares solver.</li>
-        <li>Built a sealed, Dockerised verifier that checks HGVS consistency, batch calibration, uncertainty coverage and response to perturbation.</li>
-      </ul>
-      <div class="stat"><strong>72 / 72</strong><span>tests passed by both solvers</span></div>
-      <a class="repo" rel="noopener" href="https://github.com/Mugambi24/EDA_Protein_Consequences">Repository on GitHub ↗</a>
-    </article>
-
-    <article class="entry">
-      <h3>Comparative EDA protein analysis with BLASTP</h3>
-      <p class="meta">Oct 2026 · Aston MSc · BLAST+, R, Biopython, Linux</p>
-      <ul>
-        <li>Compared human ectodysplasin-A, the XLHED gene, with mouse, rat and chicken orthologues using NCBI Web BLASTP and a local BLAST+ database on Linux.</li>
-        <li>Retrieved and validated RefSeq sequences in R (rentrez, seqinr) and Python (Biopython), then tested how sensitive the results were to search parameters.</li>
-      </ul>
-      <div class="bars" role="img" aria-label="Identity to human EDA: rodents about 95 percent, chicken 76 percent">
-        <div class="bar"><span>Mouse, rat</span><i><b style="width:95%"></b></i><span>~95%</span></div>
-        <div class="bar low"><span>Chicken</span><i><b style="width:76%"></b></i><span>76%</span></div>
-        <small>Sequence identity to human EDA</small>
-      </div>
-      <a class="repo" rel="noopener" href="https://github.com/Mugambi24/BLAST-Tool-Integrating-R-Python-and-Linux-Tools">Repository on GitHub ↗</a>
-    </article>
-
-    <article class="entry">
-      <h3>SARS-CoV-2 whole-genome variant analysis</h3>
-      <p class="meta">Jul 2026 · Wellcome Connecting Science · Linux, Nextflow, Docker, Conda</p>
-      <ul>
-        <li>Built a Linux workflow that takes SRA paired-end reads through to indexed VCFs.</li>
-        <li>Explored running the same analysis reproducibly with Nextflow nf-core/viralrecon, Docker and Conda.</li>
-      </ul>
-      <ol class="flow" aria-label="Workflow stages">
-        <li>SRA reads</li><li>FastQC / MultiQC</li><li>BWA</li><li>SAMtools</li><li>FreeBayes</li><li class="end">indexed VCF</li>
-      </ol>
-      <a class="repo" rel="noopener" href="https://github.com/Mugambi24/SARS_CoV2_Bioinformatics_Project">Repository on GitHub ↗</a>
-    </article>
-
+<section id="featured">
+  <h2>Featured work <span>Latest projects</span></h2>
+  <div class="stories teasers">
+    <a class="story teaser" href="projects.html#eda-benchmark"><p class="tag">Nov 2026 · Benchmark</p><h3>EDA Protein Consequences</h3><p>A scientific-computing task that tests whether AI agents can work out protein consequences from phased variants, with a sealed verifier.</p><span class="go">Read more <b aria-hidden="true">→</b></span></a>
+    <a class="story teaser" href="projects.html#blastp"><p class="tag">Oct 2026 · Aston MSc</p><h3>Comparative EDA protein analysis</h3><p>Human ectodysplasin-A compared with mouse, rat and chicken orthologues using BLASTP, R, Python and Linux.</p><span class="go">Read more <b aria-hidden="true">→</b></span></a>
+    <a class="story teaser" href="projects.html#sars-cov-2"><p class="tag">Jul 2026 · Workflow</p><h3>SARS-CoV-2 variant analysis</h3><p>A Linux workflow from SRA paired-end reads to indexed VCFs, rebuilt reproducibly with Nextflow, Docker and Conda.</p><span class="go">Read more <b aria-hidden="true">→</b></span></a>
   </div>
-</section>
-
-<section id="research">
-  <h2>Research <span>2022 to 2026</span></h2>
-  <div class="stack">
-    <article class="entry">
-      <h3>Volunteer Graduate Researcher</h3>
-      <p class="meta">Molecular Genetics Laboratory, JKUAT, Kenya · Sep 2023 to Aug 2026</p>
-      <ul>
-        <li>Ran DNA/RNA extraction, cDNA synthesis and gene expression assays on stress-response genes.</li>
-        <li>Characterised SCL7 protein domains under rice yellow mottle virus stress with BLAST, InterProScan and UniProt.</li>
-        <li>Analysed and plotted expression data in R, and kept the lab's experimental records.</li>
-      </ul>
-    </article>
-    <article class="entry">
-      <h3>Research Assistant</h3>
-      <p class="meta">Meru University of Science and Technology, Kenya · Remote · Sep 2022 to Aug 2023</p>
-      <ul>
-        <li>Co-wrote research proposals on conservation genomics and climate-resilient systems for SNAPP and IDRC calls.</li>
-      </ul>
-    </article>
-  </div>
-</section>
-
-<section id="education">
-  <h2>Education</h2>
-  <ul class="plain">
-    <li><strong>MSc Bioinformatics and Genomic Medicine</strong>, Aston University, Birmingham
-      <span>Sep 2026 to present · Allan and Nesta Ferguson Scholar</span></li>
-    <li><strong>BEd (Science) with IT, Biology &amp; Maths</strong>, Jaramogi Oginga Odinga University of Science and Technology, Kenya
-      <span>Jan 2014 to Mar 2018 · Second Class Honours (Upper Division), GPA 3.44</span></li>
-  </ul>
-</section>
-
-<section id="funding">
-  <h2>Funding and awards <span>Supported by</span></h2>
-  <article class="award">
-    <div class="medal" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="19" r="12"/><path d="M24 12.5l2 4.2 4.6.6-3.4 3.2.9 4.6-4.1-2.3-4.1 2.3.9-4.6-3.4-3.2 4.6-.6z"/><path d="M16 29l-4 14 12-6 12 6-4-14"/></svg></div>
-    <div>
-      <p class="yr">2026</p>
-      <h3>Ferguson Scholarship</h3>
-      <p class="by">Aston University, supported by the Allan and Nesta Ferguson Charitable Trust</p>
-      <p>Awarded for the MSc in Bioinformatics and Genomic Medicine. The Trust funds these scholarships to open up UK study to students who could not otherwise consider it.</p>
-    </div>
-  </article>
+  <p class="more"><a class="repo" href="projects.html">All projects</a></p>
 </section>
 
 </div>
@@ -793,97 +175,34 @@ section > h2.purpose::before { content: none; }
 
 <div class="wrap">
 
-<section id="toolkit">
-  <h2>Toolkit</h2>
-  <dl class="kit">
-    <div><dt>Languages</dt><dd>Python, R, Bash</dd></div>
-    <div><dt>NGS</dt><dd>FastQC, MultiQC, BWA, SAMtools, FreeBayes, VCF; introductory RNA-seq</dd></div>
-    <div><dt>Workflows</dt><dd>Nextflow (nf-core), Docker, Conda, Git/GitHub, Galaxy, pytest</dd></div>
-    <div><dt>Sequence &amp; structure</dt><dd>BLAST, BLAST+, Biopython, InterProScan, UniProt, MEGA, AlphaFold, PyMOL, ChimeraX</dd></div>
-    <div><dt>Lab</dt><dd>DNA/RNA extraction, cDNA synthesis, gene expression; Illumina, Nanopore and Sanger exposure</dd></div>
-    <div><dt>Statistics</dt><dd>Likelihood and EM inference, uncertainty intervals, batch calibration</dd></div>
-  </dl>
-</section>
-
-<div class="impact-wrap"><ul class="impact" id="impact" aria-label="In numbers">
-    <li><b data-count="8" data-since="2018">8</b><span>years mentoring school scientists in Kenya</span></li>
-    <li data-reach="students" hidden><b data-count="0">0</b><span>students mentored through science fair projects</span></li>
-    <li data-reach="teachers" hidden><b data-count="0">0</b><span>STEM teachers trained</span></li>
-    <li><b data-count="3">3</b><span>years of molecular genetics lab research</span></li>
-    <li><b data-count="3">3</b><span>open bioinformatics projects on GitHub</span></li>
-  </ul></div>
-
-<section id="stem-stories">
-  <h2>STEM Stories <span>Since 2018</span></h2>
-  <div class="gallery">
-    <figure class="g-wide"><img src="img/festival-group.jpg" width="1500" height="1125" loading="lazy" decoding="async" alt="A large group of students and mentors on stage holding trophies at the National Science and Technology Exhibition"><figcaption>On stage with trophies at the National Science and Technology Exhibition, Kenya National Research Festival 2024</figcaption></figure>
-    <figure class="g-tall"><img src="img/festival-podium.jpg" width="900" height="1200" loading="lazy" decoding="async" alt="Mugambi Isaiah standing at the podium of the Kenya National Research Festival 2024"><figcaption>At the Kenya National Research Festival 2024, where I supervised a project at national level</figcaption></figure>
-    <figure><img src="img/festival-podium-close.jpg" width="900" height="1200" loading="lazy" decoding="async" alt="Mugambi Isaiah at the Young Scientists Kenya podium, smiling"><figcaption>On the festival stage with Young Scientists Kenya</figcaption></figure>
-    <figure><img src="img/lab-practical.jpg" width="900" height="1025" loading="lazy" decoding="async" alt="A round-bottom flask of orange peel heated over a burner on a school laboratory bench"><figcaption>A hands-on practical in a school laboratory</figcaption></figure>
-  </div>
-  <div class="stories">
-    <article class="story">
-      <p class="tag">Science fairs</p>
-      <h3>From a first question to the judging floor</h3>
-      <p>With Young Scientists Kenya and the Kenya Science and Engineering Fair, I mentor school students through biology and biotech projects, from hypothesis and design to analysis and judging. In 2024 I supervised a project at national level at the Kenya National Research Festival.</p>
-    </article>
-    <article class="story">
-      <p class="tag">AI literacy</p>
-      <h3>Bringing AI into the classroom</h3>
-      <p>Trained through Experience AI, I teach students the core concepts behind artificial intelligence.</p>
-    </article>
-    <article class="story">
-      <p class="tag">Teacher training</p>
-      <h3>Teaching the teachers</h3>
-      <p>I train STEM teachers on project development, research and robotics, and supervise project delivery and budgets so methods stay sound and records accurate.</p>
-    </article>
-  </div>
-</section>
-
-<section id="milestones">
+<section id="latest">
   <h2>Recent milestones <span>Highlights</span></h2>
   <ol class="timeline">
     <li><time>November 2026</time><h3>EDA Protein Consequences benchmark</h3><p>Authored a scientific-computing task for AI agents, with a reference solution, an independent solver and a sealed verifier. <a href="https://github.com/Mugambi24/EDA_Protein_Consequences">Read more</a></p></li>
     <li><time>October 2026</time><h3>Introduction to Bioinformatics</h3><p>Completed training with the African Bioinformatics Institute.</p></li>
     <li><time>September 2026</time><h3>Started the MSc at Aston University</h3><p>Began the MSc in Bioinformatics and Genomic Medicine as an Allan and Nesta Ferguson Scholar.</p></li>
-    <li><time>July 2026</time><h3>Bioinformatics for Biologists</h3><p>Completed the Wellcome Connecting Science course on analysing and interpreting genomics datasets, and built a SARS-CoV-2 variant analysis workflow. <a href="https://github.com/Mugambi24/SARS_CoV2_Bioinformatics_Project">Read more</a></p></li>
-    <li><time>February 2026</time><h3>Molecular Techniques, Bioinformatics and AI for Diagnostics</h3><p>Training with Excella Biotechnologies and JKUAT.</p></li>
-    <li><time>August 2025</time><h3>Genomics and One Health Workshop</h3><p>Hands-on work with Illumina, Nanopore and Galaxy through the African BioGenome Project.</p></li>
   </ol>
+  <p class="more"><a class="repo" href="about.html#milestones">All milestones</a></p>
 </section>
 
 </div>
 
-<div class="tint"><div class="wrap">
-<section id="consultancy">
-  <h2>How I can help <span>Collaboration</span></h2>
-  <div>
-    <p class="intro">Alongside my MSc I'm open to short collaborations with labs, research groups and schools where these skills are useful.</p>
-    <div class="services">
-      <article class="service"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9h30M5 16h18M13 23h22M5 30h14"/><path d="M27 12v22" stroke-dasharray="2 3"/><circle cx="27" cy="23" r="3" fill="currentColor"/></svg><h3>Genomic data analysis</h3><p>Quality control, alignment and variant calling from raw FASTQ files, plus sequence and protein comparison with BLAST+, InterProScan and UniProt.</p></article>
-      <article class="service"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="6" width="11" height="8"/><rect x="25" y="6" width="11" height="8"/><rect x="14.5" y="26" width="11" height="8"/><path d="M9.5 14v6h21v-6M20 20v6"/></svg><h3>Reproducible workflows</h3><p>Turning one-off scripts into documented pipelines that run the same way anywhere, with Nextflow (nf-core), Docker, Conda and Git.</p></article>
-      <article class="service"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="20" cy="12" r="5"/><path d="M8 34c1-8 6-11 12-11s11 3 12 11"/><path d="M31 6l2-3M35 11l3-1M9 6L7 3M5 11l-3-1"/></svg><h3>STEM training and mentoring</h3><p>Workshops for schools and teachers on project development, research methods, robotics and core AI concepts.</p></article>
-    </div>
-    <p class="help-cta"><a class="repo" href="#contacts">Get in touch</a></p>
-  </div>
-</section>
-</div></div>
 <section id="contact" class="contact">
   <canvas id="net" aria-hidden="true"></canvas>
   <span class="ring r1" aria-hidden="true"></span><span class="ring r2" aria-hidden="true"></span>
 <div class="wrap">
   <h2>Work with me</h2>
-  
   <div>
     <h3>Looking for <em>clinical bioinformatics</em> roles and a funded PhD from September 2027.</h3>
     <p>I'm interested in NHS and research bioinformatics posts, and in PhD projects that apply AI and machine learning to rare disease genomics. If you work in genomics, clinical bioinformatics or rare disease research, I'd like to hear from you.</p>
+    <div class="actions center"><a class="btn solid" href="contact.html">Get in touch</a><a class="btn" href="collaborate.html">How I can help</a></div>
   </div>
 </div></section>
 </main>
 <a class="totop" href="#main" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></a>
 <footer>
   <div class="wrap foot">
-    <div><h4>Quick links</h4><ul class="links"><li><a href="#about">About</a></li><li><a href="#projects">Projects</a></li><li><a href="#research">Research</a></li><li><a href="#education">Education</a></li><li><a href="#funding">Funding</a></li><li><a href="#toolkit">Toolkit</a></li><li><a href="#stem-stories">STEM Stories</a></li><li><a href="#milestones">Milestones</a></li><li><a href="#consultancy">Collaborate</a></li></ul></div>
+    <div><h4>Quick links</h4><ul class="links"><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="research.html">Research</a></li><li><a href="projects.html">Projects</a></li><li><a href="stem-stories.html">STEM Stories</a></li><li><a href="collaborate.html">Collaborate</a></li><li><a href="contact.html">Contact</a></li><li><a href="about.html#education">Education</a></li><li><a href="about.html#funding">Funding</a></li></ul></div>
     <div id="contacts"><h4>Contact</h4><ul class="contacts">
       <li><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></span><span><small>Based</small>Birmingham, UK</span></li>
       <li><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6.5L20.5 7"/></svg></span><span><small>Email</small><a href="mailto:isaiahmugambi30@gmail.com">isaiahmugambi30@gmail.com</a></span></li>
@@ -891,225 +210,8 @@ section > h2.purpose::before { content: none; }
       <li><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M3 12.5h18M12 11.5v2"/></svg></span><span><small>LinkedIn</small><a href="https://www.linkedin.com/in/mugambi-isaiah-230593150/" rel="noopener">Mugambi Isaiah</a></span></li>
     </ul></div>
   </div>
-  <div class="wrap legal"><span>© 2026 Mugambi Isaiah</span><span>Bioinformatics · Genomic medicine</span></div>
+  <div class="wrap legal"><span>© 2026 Mugambi Isaiah</span><span>Decoding life, one gene, one code at a time.</span></div>
 </footer>
-
-<script>
-// Decorative read pileup: a fixed-seed reference with reads tiled across it and one called variant.
-(function () {
-  var el = document.getElementById('pile'); if (!el) return;
-  var s = 24, rnd = function () { s = (s * 1664525 + 1013904223) % 4294967296; return s / 4294967296; };
-  var N = 150, V = 31, B = 'ACGT', ref = '';
-  for (var i = 0; i < N; i++) ref += B[Math.floor(rnd() * 4)];
-  var alt = B[(B.indexOf(ref[V]) + 2) % 4];
-  var cell = function (ch, i, hit) { return i === V && hit ? '<span class="v">' + ch + '</span>' : ch; };
-  var row = function (label, cls, fn) {
-    var out = '<span class="lab">' + label + '</span>';
-    for (var i = 0; i < N; i++) out += fn(i);
-    return '<span class="' + cls + '">' + out + '</span>';
-  };
-  var lines = [row('ref   ', 'ref', function (i) { return cell(ref[i], i, true); })];
-  var starts = [[0, 44, 92], [9, 58, 104], [20, 70, 118], [3, 36, 84, 128]];
-  starts.forEach(function (st, r) {
-    lines.push(row(r === 0 ? 'reads ' : '      ', '', function (i) {
-      for (var k = 0; k < st.length; k++) if (i >= st[k] && i < st[k] + 38) return cell(i === V ? alt : ref[i], i, true);
-      return ' ';
-    }));
-  });
-  el.innerHTML = lines.join('\n');
-})();
-</script>
-<script>
-(function () {
-  // Reach figures: set a number to show the tile, leave null to hide it.
-  var REACH = { students: null, teachers: null };
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  // counters
-  document.querySelectorAll('#impact li').forEach(function (li) {
-    var b = li.querySelector('b'), key = li.getAttribute('data-reach');
-    if (key) { if (REACH[key] == null) return; li.hidden = false; b.setAttribute('data-count', REACH[key]); b.setAttribute('data-plus', '1'); }
-    if (b.hasAttribute('data-since')) b.setAttribute('data-count', new Date().getFullYear() - +b.getAttribute('data-since'));
-    var end = +b.getAttribute('data-count'), fmt = function (n) { return n.toLocaleString('en-GB') + (b.hasAttribute('data-plus') ? '+' : ''); };
-    b.textContent = fmt(end);
-    if (reduce || !('IntersectionObserver' in window)) return;
-    new IntersectionObserver(function (es, ob) {
-      if (!es[0].isIntersecting) return; ob.disconnect();
-      if (still) return; var t0 = performance.now(), dur = 1100;
-      (function tick(t) { var k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3); b.textContent = fmt(Math.round(end * e)); if (k < 1) requestAnimationFrame(tick); })(t0);
-    }, { threshold: 0.6 }).observe(b);
-  });
-
-  // marquee: duplicate the list so the loop is seamless
-  var belt = document.getElementById('belt');
-  if (belt && !reduce) {
-    [].slice.call(belt.children).forEach(function (li) { var c = li.cloneNode(true); c.setAttribute('aria-hidden', 'true'); belt.appendChild(c); });
-    belt.classList.add('run');
-  }
-
-  // highlight the current section in the nav
-  var links = {}; document.querySelectorAll('.top nav a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting && links[e.target.id]) { for (var k in links) links[k].removeAttribute('aria-current'); links[e.target.id].setAttribute('aria-current', 'true'); } });
-    }, { rootMargin: '-30% 0px -60% 0px' });
-    for (var id in links) { var sec = document.getElementById(id); if (sec) io.observe(sec); }
-  }
-
-  // theme switch: follows the system until the visitor chooses, then remembers the choice
-  var root = document.documentElement, tBtn = document.getElementById('theme-toggle');
-  var store = { get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
-  var isDark = function () { var d = root.getAttribute('data-theme'); return d ? d === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches; };
-  var label = function () { if (tBtn) tBtn.querySelector('span').textContent = isDark() ? 'Light mode' : 'Dark mode'; };
-  var saved = store.get('theme'); if (saved === 'dark' || saved === 'light') root.setAttribute('data-theme', saved);
-  label();
-  if (tBtn) tBtn.addEventListener('click', function () {
-    var next = isDark() ? 'light' : 'dark', apply = function () { root.setAttribute('data-theme', next); label(); };
-    store.set('theme', next);
-    if (document.startViewTransition && !reduce) document.startViewTransition(apply); else apply();
-  });
-
-  // motion switch: pauses the hero scenes, marquee, helix and scroll effects
-  var mBtn = document.getElementById('motion-toggle'), still = store.get('motion') === 'off';
-  var setMotion = function (off) {
-    still = off; if (off) root.setAttribute('data-motion', 'off'); else root.removeAttribute('data-motion');
-    if (mBtn) { mBtn.setAttribute('aria-pressed', String(off)); mBtn.querySelector('span').textContent = off ? 'Play motion' : 'Pause motion'; }
-  };
-  setMotion(still);
-  if (mBtn) mBtn.addEventListener('click', function () { setMotion(!still); store.set('motion', still ? 'off' : 'on'); });
-
-  // stop the hero scenes when the hero is out of view, and show the back-to-top button
-  var heroEl = document.querySelector('.hero-slider');
-  if (heroEl && 'IntersectionObserver' in window) new IntersectionObserver(function (es) { var out = !es[0].isIntersecting; heroEl.classList.toggle('off', out); root.toggleAttribute('data-scrolled', out); }).observe(heroEl);
-
-  // work-with-me band: drifting network that links up near the pointer
-  (function () {
-    var cv = document.getElementById('net'); if (!cv || !cv.getContext) return;
-    var g = cv.getContext('2d'), band = cv.parentNode, w = 0, h = 0, pr = Math.min(2, window.devicePixelRatio || 1), nodes = [], mouse = null, vis = false;
-    function fit() {
-      w = band.clientWidth; h = band.clientHeight; cv.width = w * pr; cv.height = h * pr; g.setTransform(pr, 0, 0, pr, 0, 0);
-      var n = Math.max(24, Math.min(80, Math.round(w * h / 15000)));
-      nodes = []; for (var i = 0; i < n; i++) nodes.push({ x: Math.random() * w, y: Math.random() * h, vx: (Math.random() - 0.5) * 0.35, vy: (Math.random() - 0.5) * 0.35, r: 1.4 + Math.random() * 2.2, gold: i % 4 === 0 });
-    }
-    function frame(move) {
-      g.clearRect(0, 0, w, h);
-      for (var i = 0; i < nodes.length; i++) {
-        var a = nodes[i];
-        if (move) { a.x += a.vx; a.y += a.vy; if (a.x < 0 || a.x > w) a.vx *= -1; if (a.y < 0 || a.y > h) a.vy *= -1; }
-        for (var j = i + 1; j < nodes.length; j++) {
-          var b = nodes[j], dx = a.x - b.x, dy = a.y - b.y, d = Math.sqrt(dx * dx + dy * dy);
-          if (d < 135) { g.strokeStyle = 'rgba(159,188,255,' + (0.34 * (1 - d / 135)) + ')'; g.lineWidth = 1; g.beginPath(); g.moveTo(a.x, a.y); g.lineTo(b.x, b.y); g.stroke(); }
-        }
-        if (mouse) {
-          var mx = a.x - mouse.x, my = a.y - mouse.y, md = Math.sqrt(mx * mx + my * my);
-          if (md < 190) { g.strokeStyle = 'rgba(245,166,35,' + (0.75 * (1 - md / 190)) + ')'; g.lineWidth = 1.3; g.beginPath(); g.moveTo(a.x, a.y); g.lineTo(mouse.x, mouse.y); g.stroke(); }
-        }
-        g.fillStyle = a.gold ? 'rgba(245,166,35,0.95)' : 'rgba(255,255,255,0.8)';
-        g.beginPath(); g.arc(a.x, a.y, a.r, 0, 6.2832); g.fill();
-      }
-    }
-    fit(); frame(false);
-    window.addEventListener('resize', function () { fit(); frame(false); });
-    band.addEventListener('pointermove', function (e) { var r = band.getBoundingClientRect(); mouse = { x: e.clientX - r.left, y: e.clientY - r.top }; if (reduce || still) frame(false); });
-    band.addEventListener('pointerleave', function () { mouse = null; if (reduce || still) frame(false); });
-    if (reduce) return;
-    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { vis = es[0].isIntersecting; }).observe(band); else vis = true;
-    (function loop() { if (vis && !still) frame(true); requestAnimationFrame(loop); })();
-  })();
-
-  // helix: horizontal, runs the full width of its band
-  var c = document.getElementById('helix'); if (!c || !c.getContext) return;
-  var ctx = c.getContext('2d'), W = 0, H = 92, dpr = Math.min(2, window.devicePixelRatio || 1);
-  function size() { W = c.clientWidth || 900; c.width = W * dpr; c.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
-  function draw(t) {
-    ctx.clearRect(0, 0, W, H);
-    var cy = H / 2, A = 30, step = 15, n = Math.floor((W - 12) / step), pts = [];
-    for (var i = 0; i <= n; i++) {
-      var x = 6 + i * step, ph = i * 0.36 + t, y1 = cy + A * Math.sin(ph), y2 = cy - A * Math.sin(ph), z = Math.cos(ph);
-      ctx.lineWidth = 2.5; ctx.globalAlpha = 0.3 + 0.6 * Math.abs(Math.sin(ph));
-      ctx.strokeStyle = i % 5 === 2 ? '#f5a623' : '#8fb4ff'; ctx.beginPath(); ctx.moveTo(x, y1); ctx.lineTo(x, cy); ctx.stroke();
-      ctx.strokeStyle = 'rgba(255,255,255,0.5)'; ctx.beginPath(); ctx.moveTo(x, cy); ctx.lineTo(x, y2); ctx.stroke();
-      pts.push([x, y1, z], [x, y2, -z]);
-    }
-    pts.sort(function (p, q) { return p[2] - q[2]; });
-    pts.forEach(function (p) {
-      ctx.globalAlpha = 0.45 + 0.55 * (p[2] + 1) / 2; ctx.fillStyle = '#ffffff';
-      ctx.beginPath(); ctx.arc(p[0], p[1], 2.2 + 2 * (p[2] + 1) / 2, 0, 6.2832); ctx.fill();
-    });
-    ctx.globalAlpha = 1;
-  }
-  var t = 0.6, on = true; size(); draw(t);
-  window.addEventListener('resize', function () { size(); draw(t); });
-  if (reduce) return;
-  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { on = es[0].isIntersecting; }).observe(c);
-  (function loop() { if (on && !still) { t += 0.014; draw(t); } requestAnimationFrame(loop); })();
-})();
-</script>
-<script>
-// Background scenes, drawn once: Sanger trace, gel, microarray, karyotype.
-(function () {
-  var W = 1400, H = 800, s = 7, R = function () { s = (s * 1664525 + 1013904223) % 4294967296; return s / 4294967296; };
-  var TEAL = '150,190,255', BLUE = '255,255,255', AMB = '255,179,71', PINK = '255,140,60';
-  var get = function (id) { var c = document.getElementById(id); return c && c.getContext ? c.getContext('2d') : null; };
-  var g;
-
-  if ((g = get('bg-trace'))) {           // sequencing chromatogram
-    var cols = [TEAL, BLUE, AMB, PINK];
-    for (var r = 0; r < 5; r++) {
-      var base = 150 + r * 150, ch = [0, 1, 2, 3].map(function () { return new Float32Array(W); });
-      for (var px = 10; px < W; px += 20 + R() * 6) {
-        var c = Math.floor(R() * 4), h = 50 + R() * 60, sd = 6 + R() * 2;
-        for (var x = Math.max(0, px - 28 | 0); x < Math.min(W, px + 28); x++) ch[c][x] += h * Math.exp(-Math.pow(x - px, 2) / (2 * sd * sd));
-      }
-      ch.forEach(function (a, i) {
-        g.beginPath(); g.moveTo(0, base); for (var x = 0; x < W; x += 2) g.lineTo(x, base - a[x]); g.lineTo(W, base);
-        g.fillStyle = 'rgba(' + cols[i] + ',0.10)'; g.fill();
-        g.strokeStyle = 'rgba(' + cols[i] + ',0.95)'; g.lineWidth = 2; g.stroke();
-      });
-      g.fillStyle = 'rgba(255,255,255,0.12)'; g.fillRect(0, base, W, 1);
-    }
-  }
-
-  if ((g = get('bg-gel'))) {             // electrophoresis gel
-    var lanes = 16, lw = W / (lanes + 2);
-    for (var l = 0; l < lanes; l++) {
-      var x0 = lw * (l + 1) + lw * 0.14, bw = lw * 0.72;
-      g.fillStyle = 'rgba(255,255,255,0.05)'; g.fillRect(x0, 30, bw, H - 60);
-      g.fillStyle = 'rgba(255,255,255,0.35)'; g.fillRect(x0, 34, bw, 12);
-      var n = l % 8 === 0 ? 12 : 3 + Math.floor(R() * 6);
-      for (var b = 0; b < n; b++) {
-        var y = l % 8 === 0 ? 90 + b * 55 : 90 + R() * (H - 190), a = 0.45 + R() * 0.55;
-        g.shadowColor = 'rgba(' + AMB + ',0.9)'; g.shadowBlur = 22;
-        g.fillStyle = 'rgba(255,222,170,' + a + ')'; g.fillRect(x0 + 3, y, bw - 6, 5 + R() * 6);
-      }
-      g.shadowBlur = 0;
-    }
-  }
-
-  if ((g = get('bg-array'))) {           // microarray spots
-    var pal = [TEAL, BLUE, AMB, '255,255,255'];
-    for (var y = 22; y < H; y += 30) for (var x = 22; x < W; x += 30) {
-      var k = R(), col = pal[k < 0.4 ? 0 : k < 0.68 ? 1 : k < 0.86 ? 2 : 3], al = k > 0.86 ? 0.08 : 0.2 + R() * 0.8;
-      g.beginPath(); g.arc(x, y, 9, 0, 6.2832); g.fillStyle = 'rgba(' + col + ',' + al + ')'; g.fill();
-    }
-  }
-
-  if ((g = get('bg-karyo'))) {           // karyotype: 23 chromosome pairs
-    var rr = function (x, y, w, h, r) { g.beginPath(); if (g.roundRect) g.roundRect(x, y, w, h, r); else g.rect(x, y, w, h); };
-    for (var i = 0; i < 23; i++) {
-      var row = i < 12 ? 0 : 1, colI = row ? i - 12 : i, cx = 90 + colI * (row ? 116 : 108), by = row ? 730 : 370;
-      var len = 290 - i * 9.5 + (i === 22 ? 60 : 0), cen = 0.28 + R() * 0.25;
-      for (var pr = 0; pr < 2; pr++) {
-        var x = cx + pr * 34, w = 22, top = by - len, L = pr && i === 22 ? len * 0.42 : len, t0 = by - L;
-        g.save(); rr(x, t0, w, L * cen, 11); g.clip();
-        for (var yy = t0; yy < t0 + L * cen;) { var bh = 5 + R() * 16; g.fillStyle = 'rgba(' + (R() < 0.5 ? BLUE : TEAL) + ',' + (0.2 + R() * 0.75) + ')'; g.fillRect(x, yy, w, bh); yy += bh + 2; }
-        g.restore(); g.save(); rr(x, t0 + L * cen + 5, w, L * (1 - cen) - 5, 11); g.clip();
-        for (var y2 = t0 + L * cen + 5; y2 < by;) { var bh2 = 5 + R() * 18; g.fillStyle = 'rgba(' + (R() < 0.5 ? BLUE : TEAL) + ',' + (0.2 + R() * 0.75) + ')'; g.fillRect(x, y2, w, bh2); y2 += bh2 + 2; }
-        g.restore();
-      }
-    }
-  }
-})();
-</script>
+<script src="assets/site.js" defer></script>
 </body>
 </html>
